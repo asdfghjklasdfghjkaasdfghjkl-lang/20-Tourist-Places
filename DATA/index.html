@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصر الساحرة | 20 مكان سياحي</title>
+    <style>
+        /* --- المتغيرات والألوان --- */
+        :root {
+            --gold: #d4af37;
+            --dark-blue: #0a192f;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --text-color: #2c3e50;
+            --transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- الإعدادات العامة --- */
+        body {
+            background-color: #f0f2f5;
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- الهيدر الفخم --- */
+        header {
+            background: linear-gradient(135deg, var(--dark-blue), #172a45);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-top: 10px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        /* --- حاوية المحتوى --- */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- تصميم الكروت (النص والصورة) --- */
+        section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            margin: 60px 0;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: reveal 0.8s forwards;
+        }
+
+        /* جعل العناصر تتبادل الأماكن تلقائياً */
+        section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        section:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border-right: 5px solid var(--gold);
+        }
+
+        .text-side {
+            flex: 1;
+        }
+
+        .text-side h2 {
+            color: var(--dark-blue);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .text-side h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .text-side ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .text-side li {
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .text-side li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* --- تأثير الصورة (السطوع والتباين) --- */
+        .image-side {
+            flex: 1;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 350px;
+        }
+
+        .image-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: brightness(0.85) contrast(1.1); /* الحالة العادية */
+        }
+
+        section:hover .image-side img {
+            filter: brightness(1.2) contrast(1.4); /* تعلية السطوع والتباين عند الهوفر */
+            transform: scale(1.1) rotate(1deg);
+        }
+
+        /* --- الفاصل --- */
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ccc, transparent);
+            margin: 20px 0;
+        }
+
+        /* --- الفوتر --- */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 100px;
+        }
+
+        footer .engineer-name {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* --- الأنيميشن --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* التجاوب مع الموبايل */
+        @media (max-width: 900px) {
+            section, section:nth-child(even) {
+                flex-direction: column !important;
+                text-align: center;
+            }
+            .image-side {
+                width: 100%;
+                height: 250px;
+            }
+            header h1 { font-size: 2.2rem; }
+            .text-side h2::after { right: 25%; }
+            .text-side li { padding-right: 0; }
+            .text-side li::before { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>20 مكان سياحي في مصر</h1>
+        <p>استكشف عظمة الحضارة وسحر الطبيعة بين يديك</p>
+    </header>
+
+    <div class="main-content">
+
+        <section>
+            <div class="text-side">
+                <h2>1. الأهرامات</h2>
+                <ul>
+                    <li>أبرز المعالم التاريخية في العالم وعجيبة الدنيا الوحيدة الباقية.</li>
+                    <li>تقع في هضبة الجيزة وتمثل قمة الإبداع الهندسي القديم.</li>
+                    <li>تشمل خوفو، خفرع، ومنقرع، بالإضافة إلى تمثال أبو الهول.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="1.jpeg" alt="الأهرامات">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>2. معبد الكرنك</h2>
+                <ul>
+                    <li>أكبر مجمع ديني في العالم القديم بمدينة الأقصر.</li>
+                    <li>يحتوي على بهو الأعمدة الشهير الذي يضم 134 عموداً ضخماً.</li>
+                    <li>يرتبط بمعبد الأقصر عبر طريق الكباش التاريخي.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="2.jpg" alt="معبد الكرنك">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>3. وادي الملوك</h2>
+                <ul>
+                    <li>يضم مقابر أعظم فراعنة الدولة الحديثة مثل رمسيس وتوت عنخ آمون.</li>
+                    <li>يقع في البر الغربي للأقصر بعيداً عن الأنظار لحماية الكنوز.</li>
+                    <li>تتميز المقابر بنقوش وألوان زاهية لم تتأثر بآلاف السنين.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="3.jpeg" alt="وادي الملوك">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>4. معبد حتشبسوت</h2>
+                <ul>
+                    <li>معبد جنائزي فريد منحوت بالكامل في قلب الجبل الديري البحري.</li>
+                    <li>يعكس قوة حكم الملكة حتشبسوت وازدهار التجارة في عهدها.</li>
+                    <li>يتكون من ثلاث طوابق متدرجة بتصميم معماري سابق لعصره.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="4.jpg" alt="حتشبسوت">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>5. المتحف المصري</h2>
+                <ul>
+                    <li>يقع في ميدان التحرير ويضم أكثر من 120 ألف قطعة أثرية.</li>
+                    <li>يحتوي على كنوز الملك الشاب توت عنخ آمون الذهبية.</li>
+                    <li>يعتبر من أقدم المتاحف المصممة خصيصاً لحفظ الآثار في العالم.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="5.webp" alt="المتحف المصري">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>6. مكتبة الإسكندرية</h2>
+                <ul>
+                    <li>إعادة إحياء لمكتبة الإسكندرية القديمة، صرح ثقافي عالمي.</li>
+                    <li>تضم ملايين الكتب بالإضافة إلى متاحف وقبة سماوية.</li>
+                    <li>تتميز بتصميمها الهندسي الرائع على شكل قرص شمس مائل.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="6.jpg" alt="مكتبة الاسكندرية">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>7. قلعة قايتباي</h2>
+                <ul>
+                    <li>بنيت في موقع فنار الإسكندرية القديم لحماية المدينة من الغزو.</li>
+                    <li>تعتبر من أهم القلاع الحربية على ساحل البحر المتوسط.</li>
+                    <li>توفر إطلالة خلابة على البحر وميناء الإسكندرية القديم.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="7.jpeg" alt="قلعة قايتباي">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>8. الكنيسة المعلقة</h2>
+                <ul>
+                    <li>من أقدم الكنائس في مصر، سميت بالمعلقة لبنائها فوق برجين من حصن بابليون.</li>
+                    <li>تضم أيقونات أثرية نادرة وتاريخاً يعود للقرون الأولى للميلاد.</li>
+                    <li>تعتبر مزاراً رئيسياً في منطقة مجمع الأديان بمصر القديمة.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="8.jpeg" alt="الكنيسة المعلقة">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>9. مسجد محمد علي</h2>
+                <ul>
+                    <li>يعرف بالجامع المرمر لكسوته بالرخام، ويقع داخل قلعة صلاح الدين.</li>
+                    <li>صمم على الطراز العثماني بمآذنه الشاهقة وقبابه الضخمة.</li>
+                    <li>يمكن رؤيته من أي مكان في القاهرة نظراً لارتفاع موقعه.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="9.jpeg" alt="مسجد محمد علي">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>10. خان الخليلي</h2>
+                <ul>
+                    <li>أقدم سوق في الشرق الأوسط، يفوح بعبق التاريخ والبخور.</li>
+                    <li>يضم مشغولات يدوية، نحاس، وجواهر، بالإضافة إلى المقاهي التاريخية.</li>
+                    <li>يعتبر قبلة السياح لشراء الهدايا التذكارية وتجربة الأجواء الشعبية.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="10.jpeg" alt="خان الخليلي">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>11. حديقة الأزهر</h2>
+                <ul>
+                    <li>تعتبر جنة في قلب القاهرة بإطلالة مباشرة على القلعة.</li>
+                    <li>بنيت فوق تلال كانت مهملة لتصبح أرقى مساحة خضراء بالمدينة.</li>
+                    <li>تضم مطاعم فاخرة ومساحات للتنزه والهدوء.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="11.jpg" alt="حديقة الازهر">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>12. شرم الشيخ</h2>
+                <ul>
+                    <li>مدينة عالمية للغوص والرياضات المائية والترفيه.</li>
+                    <li>تضم خليج نعمة، وسوهو سكوير، ومحميات طبيعية خلابة.</li>
+                    <li>جوها معتدل شتاءً مما يجعلها وجهة السياح الأولى للاستجمام.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="12.jpg" alt="شرم الشيخ">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>13. مدينة دهب</h2>
+                <ul>
+                    <li>تتميز بالبساطة والجمال الطبيعي والمياه الصافية جداً.</li>
+                    <li>موطن "الثقب الأزرق" الذي يقصده الغواصون من كل مكان.</li>
+                    <li>مثالية لمحبي التخييم، واليوجا، وركوب الأمواج.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="13.jpg" alt="دهب">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>14. الغردقة</h2>
+                <ul>
+                    <li>تمتد على ساحل البحر الأحمر بمنتجعاتها الراقية.</li>
+                    <li>تتميز بجزرها مثل جزيرة الجفتون ومواقع الغوص المذهلة.</li>
+                    <li>تضم "مارينا الغردقة" التي توفر أجواء ليلية وتسوقاً مميزاً.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="14.jpg" alt="الغردقة">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>15. محمية رأس محمد</h2>
+                <ul>
+                    <li>أول محمية طبيعية مصرية وتصنف ضمن أجمل مواقع الغوص عالمياً.</li>
+                    <li>تضم شعاباً مرجانية وكائنات بحرية نادرة وأشجار المانجروف.</li>
+                    <li>تتميز ببحيرة "المسحورة" التي تتغير ألوان مياهها.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="15.jpeg" alt="رأس محمد">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>16. معبد أبو سمبل</h2>
+                <ul>
+                    <li>معجزة معمارية بأسوان بناها رمسيس الثاني لتخليد ذكراه.</li>
+                    <li>يشهد تعامد الشمس على وجه التمثال مرتين سنوياً في حدث عالمي.</li>
+                    <li>أنقذ من الغرق في مشروع دولي ضخم لنقله بعيداً عن بحيرة ناصر.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="16.webp" alt="معبد ابو سمبل">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>17. جزيرة النباتات</h2>
+                <ul>
+                    <li>تقع بوسط النيل بأسوان وتعتبر حديقة بوتانيكية عالمية.</li>
+                    <li>تضم مئات الأنواع من النباتات الاستوائية والنادرة.</li>
+                    <li>لا يمكن الوصول إليها إلا عبر القوارب الشراعية التقليدية.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="17.jpg" alt="جزيرة النباتات">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>18. فندق وادي النيل</h2>
+                <ul>
+                    <li>إطلالة بانورامية على النيل بأسوان تجمع بين الهدوء والفخامة.</li>
+                    <li>يقع قبالة جزيرة الفنتين والمقابر الأثرية النوبية.</li>
+                    <li>يوفر تجربة إقامة وسط الطبيعة الصخرية والنيلية الساحرة.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="18.jpeg" alt="فندق وادي النيل">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>19. مرسى علم</h2>
+                <ul>
+                    <li>وجهة السحر والجمال البكر لمحبي الهدوء والخصوصية.</li>
+                    <li>تتميز بوجود "بيت الدلافين" وشواطئ مرجانية لم تلمسها يد.</li>
+                    <li>مثالية لمحبي المغامرة واكتشاف الحياة البحرية النقية.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="19.jpg" alt="مدينة مرسي علم">
+            </div>
+        </section>
+
+        <section>
+            <div class="text-side">
+                <h2>20. العين السخنة</h2>
+                <ul>
+                    <li>أقرب نقطة للبحر الأحمر من القاهرة، مثالية لسياحة اليوم الواحد.</li>
+                    <li>تضم فنادق عالمية وتلفريك بورتو سخنة الشهير.</li>
+                    <li>تتميز بجبالها العالية التي تلتقي بمياه البحر الدافئة.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="20.jpg" alt="عين السخنة">
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>تصميم وتنفيذ المهندس</p>
+        <p class="engineer-name">أحمد عبد الله</p>
+        <p>&copy; 2026 جميع الحقوق محفوظة لوزارة السياحة الافتراضية</p>
+    </footer>
+
+    <script>
+        // تأثير ظهور العناصر عند التمرير (Scroll Animation)
+        const sections = document.querySelectorAll('section');
+        const observerOptions = { threshold: 0.1 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
